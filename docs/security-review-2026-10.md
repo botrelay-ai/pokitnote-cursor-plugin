@@ -1,6 +1,6 @@
 # Pokit Note Cursor plugin — security review (October 2026)
 
-This draft restores an optional Pokit Note address (`POKITNOTE_API_BASE`). The published default is `https://pokitnote.com/mcp` with no trailing slash, and the field is not required, so normal use sets nothing. A trailing slash on that default makes Authenticate time out. CI rejects a literal server URL, or a variable default, on any host other than `pokitnote.com`, and it rejects a trailing slash on the production URL. The review below is the 14 October 2026 snapshot.
+`mcp.json` ships the literal production MCP URL `https://pokitnote.com/mcp` with no trailing slash. There is no address setting. A trailing slash on that URL makes Authenticate time out. CI rejects a server URL on any host other than `pokitnote.com`, and it rejects a trailing slash on the production URL. The review below is the 14 October 2026 snapshot.
 
 Reviewed 14 October 2026, product revision `868b781` on `main`, plus the full git history (33 commits). The plugin that would be submitted is manifests, one skill, one command, a logo, a README, and tests. There is no local server in that tree. The former `pokit-note-connected-assistant` skill (Connected Assistant webhook and routines) has since been removed; Pokit Note no longer supports that flow.
 
@@ -50,7 +50,7 @@ Nothing in the current tree points at `api.pokitnote.com` or `stage.pokitnote.co
 
 | Revision | What shipped |
 | --- | --- |
-| `a926e9b` | `POKITNOTE_API_BASE` defaulted to `https://stage.pokitnote.com` |
+| `a926e9b` | Optional address defaulted to `https://stage.pokitnote.com` |
 | `2271e8b` | Default moved to `https://api.pokitnote.com`; staging was an override |
 | `434f7f8` | Plugin 0.5.1. The variable was removed. `mcp.json` is the literal `https://pokitnote.com/mcp/`. The README at that revision also told a local copy how to point at staging |
 | `5900062` | That staging README sentence was removed |

@@ -15,7 +15,7 @@ class PluginConfigTest(unittest.TestCase):
         self.assertEqual(server["type"], "http")
         self.assertNotIn("command", server)
         self.assertNotIn("args", server)
-        self.assertEqual(server["url"], "${POKITNOTE_API_BASE}")
+        self.assertEqual(server["url"], "https://pokitnote.com/mcp")
         self.assertEqual(server["auth"]["CLIENT_ID"], "grok-bot")
         self.assertEqual(server["auth"]["scopes"], ["notes"])
         self.assertNotIn("CLIENT_SECRET", server["auth"])
@@ -24,6 +24,8 @@ class PluginConfigTest(unittest.TestCase):
         self.assertNotIn("pnt_", text)
         self.assertNotIn("pnoa_", text)
         self.assertNotIn("pnor_", text)
+        self.assertNotIn("POKITNOTE_API_BASE", text)
+        self.assertNotIn("${", text)
 
     def test_the_local_server_is_not_shipped(self):
         self.assertFalse((ROOT / "server").exists())
@@ -31,18 +33,12 @@ class PluginConfigTest(unittest.TestCase):
     def test_marketplace_and_manifest(self):
         market = json.loads((ROOT / ".cursor-plugin" / "marketplace.json").read_text(encoding="utf-8"))
         self.assertEqual(market["plugins"][0]["name"], "pokit-note")
+        self.assertEqual(market["metadata"]["version"], "0.6.1")
         plugin = json.loads((ROOT / ".cursor-plugin" / "plugin.json").read_text(encoding="utf-8"))
         self.assertEqual(plugin["mcpServers"], "./mcp.json")
-        variables = plugin["variables"]
-        self.assertEqual(variables["type"], "object")
-        self.assertNotIn("POKITNOTE_API_BASE", variables.get("required", []))
-        address = variables["properties"]["POKITNOTE_API_BASE"]
-        self.assertEqual(address["title"], "Pokit Note address")
-        self.assertEqual(address["type"], "string")
-        self.assertEqual(address["default"], "https://pokitnote.com/mcp")
-        self.assertNotIn("mcp/", address["default"])
-        self.assertNotIn("mcp/", address["description"])
-        self.assertIn("no trailing slash", address["description"])
+        self.assertEqual(plugin["version"], "0.6.1")
+        self.assertNotIn("variables", plugin)
+        self.assertNotIn("POKITNOTE_API_BASE", json.dumps(plugin))
         self.assertNotIn("pnt_", json.dumps(plugin))
         self.assertEqual(plugin["logo"], "assets/logo.png")
         logo = (ROOT / plugin["logo"]).read_bytes()
@@ -66,7 +62,7 @@ class PluginConfigTest(unittest.TestCase):
             text,
         )
 
-    def test_address_override_cannot_ship_a_non_production_default(self):
+    def test_mcp_url_must_be_literal_production(self):
         spec = importlib.util.spec_from_file_location(
             "validate_plugin", ROOT / "scripts" / "validate_plugin.py"
         )
@@ -75,58 +71,18 @@ class PluginConfigTest(unittest.TestCase):
         validate = importlib.util.module_from_spec(spec)
         spec.loader.exec_module(validate)
 
-        plugin = json.loads((ROOT / ".cursor-plugin" / "plugin.json").read_text(encoding="utf-8"))
-        self.assertIsNone(
-            validate.resolved_mcp_url_problem("${POKITNOTE_API_BASE}", plugin["variables"])
-        )
-        self.assertIsNone(validate.resolved_mcp_url_problem("https://pokitnote.com/mcp", None))
-        self.assertIsNotNone(validate.resolved_mcp_url_problem("https://pokitnote.com/mcp/", None))
-        slashed_default = {
-            "type": "object",
-            "properties": {
-                "POKITNOTE_API_BASE": {
-                    "type": "string",
-                    "default": "https://pokitnote.com/mcp/",
-                }
-            },
-        }
-        self.assertIsNotNone(
-            validate.resolved_mcp_url_problem("${POKITNOTE_API_BASE}", slashed_default)
-        )
+        self.assertIsNone(validate.resolved_mcp_url_problem("https://pokitnote.com/mcp"))
+        self.assertIsNotNone(validate.resolved_mcp_url_problem("https://pokitnote.com/mcp/"))
+        self.assertIsNotNone(validate.resolved_mcp_url_problem("${POKITNOTE_API_BASE}"))
         for url in ("https://stage.pokitnote.com/mcp", "https://api.pokitnote.com/mcp"):
-            self.assertIsNotNone(validate.resolved_mcp_url_problem(url, None), url)
-            staged = {
-                "type": "object",
-                "properties": {"POKITNOTE_API_BASE": {"type": "string", "default": url}},
-            }
-            self.assertIsNotNone(
-                validate.resolved_mcp_url_problem("${POKITNOTE_API_BASE}", staged),
-                url,
-            )
-        required = {
-            "type": "object",
-            "required": ["POKITNOTE_API_BASE"],
-            "properties": {
-                "POKITNOTE_API_BASE": {
-                    "type": "string",
-                    "default": "https://pokitnote.com/mcp",
-                }
-            },
-        }
-        self.assertIsNotNone(validate.resolved_mcp_url_problem("${POKITNOTE_API_BASE}", required))
-        missing_default = {
-            "type": "object",
-            "properties": {"POKITNOTE_API_BASE": {"type": "string"}},
-        }
-        self.assertIsNotNone(
-            validate.resolved_mcp_url_problem("${POKITNOTE_API_BASE}", missing_default)
-        )
+            self.assertIsNotNone(validate.resolved_mcp_url_problem(url), url)
         skill = (ROOT / "skills/pokit-note/SKILL.md").read_text(encoding="utf-8")
         self.assertIn("https://pokitnote.com/mcp", skill)
         self.assertNotIn("https://pokitnote.com/mcp/", skill)
         self.assertIn("no trailing slash", skill)
-        self.assertIn("Leave Pokit Note address unset", skill)
-        self.assertNotIn("no address setting", skill)
+        self.assertIn("no address setting", skill)
+        self.assertNotIn("Leave Pokit Note address unset", skill)
+        self.assertNotIn("POKITNOTE_API_BASE", skill)
 
 
 if __name__ == "__main__":
