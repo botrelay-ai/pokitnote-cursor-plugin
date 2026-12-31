@@ -2,7 +2,7 @@
   "name": "pokit-note",
   "displayName": "Pokit Note",
   "version": "0.6.0",
-  "description": "To-do lists, shopping, notes, recipes and more. Collaborate with Grok Bot from your phone, and power through your day.",
+  "description": "To-do lists, shopping, notes, recipes and more. Let Grok Bot create and update them in Pokit Note.",
   "author": {
     "name": "Bot Relay LLC"
   },

@@ -4,14 +4,14 @@
     "name": "Bot Relay LLC"
   },
   "metadata": {
-    "description": "Collaborate with Grok Bot from your phone on to-do lists, shopping, notes, recipes and more.",
+    "description": "Let Grok Bot create and update your Pokit Note lists, notes and recipes.",
     "version": "0.6.0"
   },
   "plugins": [
     {
       "name": "pokit-note",
       "source": ".",
-      "description": "Collaborate with Grok Bot from your phone on to-do lists, shopping, notes, recipes and more"
+      "description": "Let Grok Bot create and update your Pokit Note lists, notes and recipes"
     }
   ]
 }
