@@ -1,6 +1,6 @@
 ---
 name: pokit-note
-description: Use when someone wants to show, create, or edit notes, lists, or recipes in Pokit Note, set due dates, alarms, or flags on list items, manage recently bought groceries, catch up on recent changes, or wants Grok Bot connected to Pokit Note.
+description: Use when someone wants to show, create, or edit notes, lists, or recipes in Pokit Note, plan meals, set due dates, alarms, or flags on list items, manage recently bought groceries, catch up on recent changes, or wants Grok Bot connected to Pokit Note.
 ---
 
 # Pokit Note
@@ -62,6 +62,13 @@ Set these only when the person asks, or when their request clearly includes them
 - Ingredients can be checked off.
 - Steps are the ordered method. A step can sit in a group, such as Sauce, when the method is split into parts.
 - To add a recipe's ingredients to a Grocery Shopping list, use the one-step add recipe to list action instead of adding items one by one. It skips ingredients already on the list. Pantry Staples go to Skipped.
+
+## Meal plans
+
+- When someone asks to plan meals, use plan_meals. Pass their local date (YYYY-MM-DD) and IANA timezone. Ask about allergies and dietary needs if they have not said; do not invent them.
+- plan_meals starts a job and returns a job_id. Check get_meal_plan until it finishes, then tell them what was planned.
+- To shop for a plan, use build_meal_plan_grocery with the meal_plan_entry_ids from get_meal_plan, then check get_meal_plan_grocery until the grocery list is ready.
+- Do not build meal plans by hand with create_recipe when plan_meals fits. Do not merge grocery items yourself; the server's AI does that.
 
 ## Recent changes
 
