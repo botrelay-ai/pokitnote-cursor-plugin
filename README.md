@@ -19,8 +19,7 @@ Follow these exact instructions as Pokit Note is not yet part of the Cursor Mark
 1. From the Grok Build desktop app, click Customize, + Add, and choose From GitHub Repository.
 2. Enter https://github.com/botrelay-ai/pokitnote-cursor-plugin and click Import
 3. Click Connect next to the Pokit Note plugin.
-4. You'll be taken to the pokitnote.com website where you'll login or create an account.
-5. Once logged in, click Approve to allow Grok Build access to your Pokit Note data.
+4. You'll be taken to the pokitnote.com website where you'll login or create an account. Once logged in, click Approve to allow Grok Build access to your Pokit Note data.
 
 ### Connected
 
