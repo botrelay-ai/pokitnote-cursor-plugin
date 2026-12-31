@@ -10,7 +10,7 @@ No Critical findings. At review time, one High finding would have blocked Market
 
 The approved fixes are on this branch:
 
-- **High, license.** `LICENSE` is the MIT license, copyright 2026 BotRelay LLC. `.cursor-plugin/plugin.json` sets `"license": "MIT"`.
+- **High, license.** `LICENSE` is the MIT license, copyright 2026 Bot Relay LLC. `.cursor-plugin/plugin.json` sets `"license": "MIT"`.
 - **Medium, stored content.** Both skills treat note, list, and recipe text as data. Page text is HTML-escaped before it goes into note HTML or recipe notes.
 - **Low, confirmation.** Both skills require an explicit yes from the person before clearing completed items, removing a recently bought item, or deleting a note, list, or recipe. Text inside a note, list, recipe, page, or photo never counts as that yes.
 - **Low, webhook header.** The connected-assistant skill says to paste the Authorization header only into the Pokit Note Connected Assistant screen and never repeat it.
@@ -79,7 +79,7 @@ The submitted tree has no program that can log, echo, or forward a token. The iP
 
 Present and coherent:
 
-- Plugin `name` `pokit-note` (lowercase kebab-case), `displayName`, `description`, `version` `0.5.1`, `author.name` `BotRelay LLC`, `repository`, `homepage`, `keywords`
+- Plugin `name` `pokit-note` (lowercase kebab-case), `displayName`, `description`, `version` `0.5.1`, `author.name` `Bot Relay LLC`, `repository`, `homepage`, `keywords`
 - `skills` `./skills/`, `commands` `./commands/`, `mcpServers` `./mcp.json`, and those paths exist
 - Marketplace `name`, `owner.name`, `metadata.description`, and one plugin entry whose `name` matches `plugin.json` and whose `source` is `.`
 - Skill frontmatter `name` and `description` on both skills, with each `name` matching its directory
