@@ -279,55 +279,22 @@ def production_url_problem(value: str) -> str | None:
     return None
 
 
-def resolved_mcp_url_problem(value: object, variables: object) -> str | None:
-    """Reject a server URL whose published default is not production.
+def resolved_mcp_url_problem(value: object) -> str | None:
+    """Reject a server URL that is not the literal production MCP URL.
 
-    A literal URL has to be the production MCP URL. A ``${VAR}`` placeholder is
-    allowed only when that variable is optional and substituting its default
-    produces ``https://pokitnote.com/mcp`` with no trailing slash. Users then
-    leave the setting unset. A trailing slash on that default breaks Authenticate.
+    The plugin ships ``https://pokitnote.com/mcp`` with no trailing slash.
+    Placeholders such as ``${VAR}`` are not substituted on a fresh install, so
+    they become an invalid URL at connect time. A trailing slash breaks Authenticate.
     """
     if not isinstance(value, str) or not value.strip():
         return "expected a URL"
-    names = PLACEHOLDER.findall(value)
-    if not names:
-        return production_url_problem(value)
-    if not isinstance(variables, dict) or variables.get("type") != "object":
-        return "plugin variables must declare defaults for the server URL"
-    properties = variables.get("properties")
-    if not isinstance(properties, dict):
-        return "plugin variables.properties must be an object"
-    required = variables.get("required", [])
-    if not isinstance(required, list):
-        return "plugin variables.required must be an array"
-    resolved = value
-    problems: list[str] = []
-    for name in names:
-        if name in required:
-            problems.append(f"${{{name}}} must be optional so normal use does not need a value")
-        prop = properties.get(name)
-        if not isinstance(prop, dict):
-            problems.append(f"${{{name}}} is not declared in plugin variables")
-            continue
-        default = prop.get("default")
-        if not isinstance(default, str) or not default.strip() or PLACEHOLDER.search(default):
-            problems.append(
-                f"${{{name}}} needs a literal default of {PRODUCTION_MCP_URL} so users do not have to set it"
-            )
-            continue
-        resolved = resolved.replace("${" + name + "}", default, 1)
-    if problems:
-        return "; ".join(problems)
-    if resolved != PRODUCTION_MCP_URL:
-        host_problem = production_url_problem(resolved)
-        if host_problem:
-            return host_problem
-        return f"with defaults applied, the server URL must be {PRODUCTION_MCP_URL}"
-    return None
+    if PLACEHOLDER.search(value):
+        return f"server URL must be the literal {PRODUCTION_MCP_URL} (placeholders are not substituted on install)"
+    return production_url_problem(value)
 
 
-def check_production_url(value: object, label: str, report: Report, variables: object = None) -> None:
-    problem = resolved_mcp_url_problem(value, variables)
+def check_production_url(value: object, label: str, report: Report) -> None:
+    problem = resolved_mcp_url_problem(value)
     if problem:
         report.error(f"{label}: {problem}")
 
@@ -370,7 +337,7 @@ def reject_secrets(value: object, label: str, report: Report) -> None:
             reject_secrets(item, f"{label}[{index}]", report)
 
 
-def validate_mcp(report: Report, variables: object = None) -> None:
+def validate_mcp(report: Report) -> None:
     label = "mcp.json"
     data = require_object(load_json(ROOT / "mcp.json", report), label, report)
     if data is None:
@@ -390,7 +357,7 @@ def validate_mcp(report: Report, variables: object = None) -> None:
         if "url" not in server_object:
             report.error(f"{server_label}: missing required field url")
         else:
-            check_production_url(server_object["url"], f"{server_label} url", report, variables)
+            check_production_url(server_object["url"], f"{server_label} url", report)
         if server_object.get("type") != "http":
             report.error(f"{server_label}: type must be http")
         for field in ("command", "args"):
@@ -477,9 +444,9 @@ def main() -> None:
     report = Report()
     plugin = validate_plugin(report)
     validate_marketplace(report)
-    variables = plugin.get("variables") if isinstance(plugin, dict) else None
-    check_variable_defaults(variables, report)
-    validate_mcp(report, variables)
+    if isinstance(plugin, dict):
+        check_variable_defaults(plugin.get("variables"), report)
+    validate_mcp(report)
     validate_skills(report)
     report.finish()
 
