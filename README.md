@@ -2,7 +2,7 @@
 <img src="assets/logo.png" alt="Pokit Note" width="64" style="vertical-align: middle;"/>&nbsp; &nbsp; Pokit Note Cursor Plugin
 </h1>
 
-This is the Cursor plugin for Pokit Note (pronounced 'Pocket Note'). Pokit Note enables collaboration with Grok Bot from your phone on to-do lists, shopping, notes, recipes and more.
+This is the Cursor plugin for Pokit Note (pronounced 'Pocket Note'). This plugin lets Grok Bot create and update your Pokit Note lists, notes and recipes.
 
 Pokit Note is an iPhone and Android app: [App Store](https://apps.apple.com/us/app/pokit-note/id6821299418) · [Google Play](https://play.google.com/store/apps/details?id=ai.botrelay.pokitnote).
 
@@ -40,7 +40,8 @@ Ask Grok Bot in chat with precise prompts that say what to do in Pokit Note. For
 - "I'm planning a trip to the beach this weekend. In Pokit Note, create a packing list that includes: sunglasses, two charging cables, battery, airpods, sunscreen, hat, kindle, iPad."
 - "Summarize this conversation as a note in Pokit Note."
 - "In Pokit Note, create a recipe from https://www.allrecipes.com/recipe/23600/worlds-best-lasagna/ and include that URL in the recipe notes."
-- "In Pokit Note, add the ingredients from my Chicken Marsala recipe in Pokit Note to my shopping list."
+- "In Pokit Note, add the ingredients from my Chicken Marsala recipe to my shopping list."
+- Attach a photo of a handwritten grocery list to your Grok Bot chat and ask: "In Pokit Note, add every item in this photo to my shopping list."
 
 ## Links
 
