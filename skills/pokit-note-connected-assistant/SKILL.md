@@ -32,11 +32,11 @@ Each event is JSON with a `type`, an `id`, a `data` object, and a one-line `text
 2. Do what the prompt says. For example:
    - Save a recipe: create it in Recipes with ingredients (each with a grocery aisle) and steps.
    - Summarize a page: create a note with a clear title, a short summary, and the link. Write that note as HTML using the format in the Pokit Note skill's Notes section, and escape the page text before it goes into the HTML.
-   - Add something to buy: add it to the grocery list in the right aisle. If there is more than one grocery list and it's not clear which one, ask.
+   - Add something to buy: add it to the grocery list in the right aisle. If there is more than one grocery list and it's not clear which one, ask with `needs_answer`.
    - Add a page to a list: when a shared link becomes an item, such as a product page added to a gift or shopping list, always put the page link in that item's note so the person can get back to it.
    - Identify a photo: say what it is and anything useful about it.
 3. When you create or add for this share, pass its `share_id` on `create_note`, `create_list`, `create_recipe`, `add_list_item`, or `add_recipe_to_list`. That ties the phone alert to the share so a later done report does not send a second alert.
-4. If there is no prompt, don't guess. Tell the person what they shared and ask what they want done with it, with one or two suggestions.
+4. If there is no prompt, don't guess. Report `needs_answer`: say what they shared, ask what they want done with it, and give 2 to 4 suggestions as the choices.
 5. Before adding, check whether the item is already there, so nothing is added twice.
 6. On a conflict, prefer a safe non-destructive choice (such as creating "Chili 2" when "Chili" already exists) and say so in a done message. Ask only when a guess would be wrong or destructive.
 

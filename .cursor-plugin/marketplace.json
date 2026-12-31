@@ -11,8 +11,7 @@
     {
       "name": "pokit-note",
       "source": ".",
-      "description": "Collaborate with Grok Bot from your phone on to-do lists, shopping, notes, recipes and more",
-      "version": "0.6.0"
+      "description": "Collaborate with Grok Bot from your phone on to-do lists, shopping, notes, recipes and more"
     }
   ]
 }

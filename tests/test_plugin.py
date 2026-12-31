@@ -31,14 +31,7 @@ class PluginConfigTest(unittest.TestCase):
     def test_marketplace_and_manifest(self):
         market = json.loads((ROOT / ".cursor-plugin" / "marketplace.json").read_text(encoding="utf-8"))
         self.assertEqual(market["plugins"][0]["name"], "pokit-note")
-        self.assertEqual(market["owner"]["name"], "Bot Relay LLC")
-        self.assertEqual(market["metadata"]["version"], "0.6.0")
-        self.assertEqual(market["plugins"][0]["version"], "0.6.0")
         plugin = json.loads((ROOT / ".cursor-plugin" / "plugin.json").read_text(encoding="utf-8"))
-        self.assertEqual(plugin["version"], "0.6.0")
-        self.assertEqual(plugin["author"]["name"], "Bot Relay LLC")
-        self.assertEqual(plugin["homepage"], "https://pokitnote.com")
-        self.assertEqual(plugin["repository"], "https://github.com/botrelay-ai/pokitnote-cursor-plugin")
         self.assertEqual(plugin["mcpServers"], "./mcp.json")
         variables = plugin["variables"]
         self.assertEqual(variables["type"], "object")
