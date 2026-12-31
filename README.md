@@ -1,5 +1,5 @@
 <h1>
-<img src="assets/logo.png" alt="Pokit Note" width="64" style="vertical-align: middle;"/>&nbsp; &nbsp; Pokit Note Cursor Plugin
+<img src="assets/logo.png" alt="Pokit Note" width="64" style="vertical-align: middle;"/>&nbsp; &nbsp; Pokit Note Grok Build Plugin
 </h1>
 
 Organizing your day just got easier. With Pokit Note, Grok Bot handles the data entry drudgery of staying organized. You get your time back, and your data is always at your fingertips on your mobile device.
