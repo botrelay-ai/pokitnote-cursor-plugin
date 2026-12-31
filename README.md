@@ -41,6 +41,7 @@ Ask Grok Bot to put that in Pokit Note. Here are just a few examples of how Grok
 - "Research the pros and cons of heat pumps versus gas furnaces for a home in North Carolina. In Pokit Note, create a note that summarizes what you find, with links to your sources."
 - "In Pokit Note, create a recipe from https://www.allrecipes.com/recipe/23600/worlds-best-lasagna/ and include that URL in the recipe notes."
 - "In Pokit Note, add the ingredients from my Chicken Marsala recipe to my shopping list."
+- "Plan dinners for next week in Pokit Note. We're vegetarian and allergic to peanuts, and put everything we need on my shopping list."
 - Attach a photo of a handwritten grocery list to your Grok Bot chat and ask: "In Pokit Note, add every item in this photo to my shopping list."
 
 ## Links

@@ -33,10 +33,10 @@ class PluginConfigTest(unittest.TestCase):
     def test_marketplace_and_manifest(self):
         market = json.loads((ROOT / ".cursor-plugin" / "marketplace.json").read_text(encoding="utf-8"))
         self.assertEqual(market["plugins"][0]["name"], "pokit-note")
-        self.assertEqual(market["metadata"]["version"], "0.6.1")
+        self.assertEqual(market["metadata"]["version"], "0.7.0")
         plugin = json.loads((ROOT / ".cursor-plugin" / "plugin.json").read_text(encoding="utf-8"))
         self.assertEqual(plugin["mcpServers"], "./mcp.json")
-        self.assertEqual(plugin["version"], "0.6.1")
+        self.assertEqual(plugin["version"], "0.7.0")
         self.assertNotIn("variables", plugin)
         self.assertNotIn("POKITNOTE_API_BASE", json.dumps(plugin))
         self.assertNotIn("pnt_", json.dumps(plugin))
