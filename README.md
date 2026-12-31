@@ -39,6 +39,7 @@ Ask Grok Bot in chat with precise prompts that say what to do in Pokit Note. For
 - "Find the best recipe for vegetarian lasagna based on reviews and comments. In Pokit Note, create the recipe and put the ingredients on my shopping list."
 - "I'm planning a trip to the beach this weekend. In Pokit Note, create a packing list that includes: sunglasses, two charging cables, battery, airpods, sunscreen, hat, kindle, iPad."
 - "Summarize this conversation as a note in Pokit Note."
+- "Research the pros and cons of heat pumps versus gas furnaces for a home in North Carolina. In Pokit Note, create a note that summarizes what you find, with links to your sources."
 - "In Pokit Note, create a recipe from https://www.allrecipes.com/recipe/23600/worlds-best-lasagna/ and include that URL in the recipe notes."
 - "In Pokit Note, add the ingredients from my Chicken Marsala recipe to my shopping list."
 - Attach a photo of a handwritten grocery list to your Grok Bot chat and ask: "In Pokit Note, add every item in this photo to my shopping list."
