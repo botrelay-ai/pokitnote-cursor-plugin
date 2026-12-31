@@ -4,7 +4,7 @@
 
 Organizing your day just got easier. With Pokit Note, Grok Bot handles the data entry drudgery of staying organized. You get your time back, and your data is always at your fingertips on your mobile device.
 
-This is the Cursor plugin for Pokit Note (pronounced 'Pocket Note'). This plugin lets Grok Bot create and update your Pokit Note lists, notes and recipes.
+This is the Grok Build plugin for Pokit Note (pronounced 'Pocket Note'), enabling Grok Bot to create and update your Pokit Note lists, notes and recipes.
 
 Pokit Note is an iPhone and Android app: [App Store](https://apps.apple.com/us/app/pokit-note/id6821299418) · [Google Play](https://play.google.com/store/apps/details?id=ai.botrelay.pokitnote).
 
@@ -16,13 +16,11 @@ Connect your Grok Bot so that you can prompt it to create notes, lists and recip
 
 Follow these exact instructions as Pokit Note is not yet part of the Cursor Marketplace.
 
-1. From the Cursor desktop app, open Settings > Open Customize > Browse Marketplace.
-2. Click Add Marketplace, choose Import from GitHub, and enter: https://github.com/botrelay-ai/pokitnote-cursor-plugin
-3. Click the Add button next to Pokit Note.
-
-### Authorize Grok Bot
-
-Once it's added, click Pokit Note in the Marketplace to open its settings, then click Authenticate. The Pokit Note website opens in your browser. Sign in and allow access.
+1. From the Grok Build desktop app, click Customize, + Add, and choose From GitHub Repository.
+2. Enter https://github.com/botrelay-ai/pokitnote-cursor-plugin and click Import
+3. Click Connect next to the Pokit Note plugin.
+4. You'll be taken to the pokitnote.com website where you'll login or create an account.
+5. Once logged in, click Approve to allow Grok Build access to your Pokit Note data.
 
 ### Connected
 
