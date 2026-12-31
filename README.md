@@ -36,7 +36,7 @@ If it works, Grok Bot will show your lists or confirm that you don't yet have an
 
 ## Collaborate with Grok Bot
 
-Ask Grok Bot in chat with precise prompts that say what to do in Pokit Note. For example:
+Ask Grok Bot to put that in Pokit Note. Here are just a few examples of how Grok Bot can help you get organized and focused:
 
 - "Find the best recipe for vegetarian lasagna based on reviews and comments. In Pokit Note, create the recipe and put the ingredients on my shopping list."
 - "I'm planning a trip to the beach this weekend. In Pokit Note, create a packing list that includes: sunglasses, two charging cables, battery, airpods, sunscreen, hat, kindle, iPad."
