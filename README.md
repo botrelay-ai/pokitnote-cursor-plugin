@@ -2,6 +2,8 @@
 <img src="assets/logo.png" alt="Pokit Note" width="64" style="vertical-align: middle;"/>&nbsp; &nbsp; Pokit Note Cursor Plugin
 </h1>
 
+Organizing your day just got easier. With Pokit Note, Grok Bot handles the data entry drudgery of staying organized. You get your time back, and your data is always at your fingertips on your mobile device.
+
 This is the Cursor plugin for Pokit Note (pronounced 'Pocket Note'). This plugin lets Grok Bot create and update your Pokit Note lists, notes and recipes.
 
 Pokit Note is an iPhone and Android app: [App Store](https://apps.apple.com/us/app/pokit-note/id6821299418) · [Google Play](https://play.google.com/store/apps/details?id=ai.botrelay.pokitnote).
