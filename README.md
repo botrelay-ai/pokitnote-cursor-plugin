@@ -8,36 +8,39 @@ Pokit Note is an iPhone and Android app: [App Store](https://apps.apple.com/us/a
 
 ## Install and Connect Grok Bot
 
-Install the plugin through Cursor and connect Grok Bot to the Pokit Note app on your iPhone or Android phone to share links and photos with agents and collaborate on updates.
+Connect your Grok Bot so that you can prompt it to create notes, lists and recipes in Pokit Note. Full setup steps are also on the [Connect Grok Bot](https://pokitnote.com/connect/grok-bot) page.
 
-1. **Install the Plugin** in Cursor.
-   - **Now:** Open Settings > Open Customize > Marketplace. Click **Add Marketplace**, choose **Import from GitHub**, and enter https://github.com/botrelay-ai/pokitnote-cursor-plugin. Find the Pokit Note plugin and click the Add button to install it.
-   - **Once Pokit Note is listed in the Marketplace:** Open Settings > Open Customize > Marketplace, search for "Pokit Note", and click Add to install it.
-2. After the Pokit Note plugin is added, open it to access the configuration. Under MCPs, next to Pokit Note, click **Authenticate**. This will open the Pokit Note website in the default browser. If you don't already have an account, create one, and then sign in and choose **Approve** to complete the setup. You can also run `/pn-sign-in` in Cursor chat for these steps.
-3. With the plugin authenticated and authorized, prompt your Grok Bot agent with the following: "Set up a routine that handles my Pokit Note Connected Assistant webhook, following the Pokit Note connected assistant skill." Grok Bot creates a routine that runs when Pokit Note calls its webhook.
-4. Open the routine's settings in the Grok Bot sidebar and copy its Webhook URL and Webhook Key. **Note:** you may have to ask the agent for a link to the routine in order to access the Webhook URL and Webhook Key.
-5. In the Pokit Note app on your iPhone or Android phone, open Account, then Connected Assistant, and choose Grok Bot. Paste the URL and the key, tap Save, then tap Send Test. Grok Bot confirms it got the test.
+### Install the Plugin
 
-## How to Collaborate With Grok Bot
-In any app, share a link or photo to Pokit Note, pick a quick prompt or type your own, and send. Grok Bot handles it and tells you what it did.
+Follow these exact instructions as Pokit Note is not yet part of the Cursor Marketplace.
 
-- Recipe page: "Get the recipe from this page and add it to my recipes." Grok Bot saves it to Recipes with the ingredients sorted into grocery aisles, plus the steps.
-- Article: "Summarize this page and create a note." You get a new note with a short summary and the link.
-- Product page: "Add the item on this page to my shopping list." It goes on your grocery list in the right aisle.
-- Photo of a dish: "Find the best recipe for this dish and add it to my recipes."
-- Photo of something you're out of: "Identify this and add it to my shopping list."
+1. From the Cursor desktop app, open Settings > Open Customize > Browse Marketplace.
+2. Click Add Marketplace, choose Import from GitHub, and enter: https://github.com/botrelay-ai/pokitnote-cursor-plugin
+3. Click the Add button next to Pokit Note.
 
-Shared photos are stored privately and deleted after 7 days.
+### Authorize Grok Bot
 
-## Turn a Recipe Into a Shopping List
+Once it's added, click Pokit Note in the Marketplace to open its settings, then click Authenticate. The Pokit Note website opens in your browser. Sign in and allow access.
 
-Ask Grok Bot in plain words:
+### Connected
 
-- "Add the ingredients for Chicken Marsala to my Shopping list."
-- "Add everything for Stuffed Bell Peppers to my grocery list except the rice."
-- "I'm making Banana Bread and Chicken Marsala this weekend. Put what I need on my Shopping list."
+Copy the following prompt and paste it into a chat with Grok Bot. Even if you don't have any lists yet, this will still help us determine if Grok Bot can talk to Pokit Note.
 
-Ingredients land in the right aisle with their amounts, like "Flour (2 cup)". Anything already on the list and not checked off is skipped, so adding the same recipe twice doesn't create duplicates. Grok Bot tells you what it added and what it skipped.
+```
+Show my Pokit Note lists.
+```
+
+If it works, Grok Bot will show your lists or confirm that you don't yet have any lists. If it encounters a connection error, please visit our [support page](https://pokitnote.com/support).
+
+## Collaborate with Grok Bot
+
+Ask Grok Bot in chat with precise prompts that say what to do in Pokit Note. For example:
+
+- "Find the best recipe for vegetarian lasagna based on reviews and comments. In Pokit Note, create the recipe and put the ingredients on my shopping list."
+- "I'm planning a trip to the beach this weekend. In Pokit Note, create a packing list that includes: sunglasses, two charging cables, battery, airpods, sunscreen, hat, kindle, iPad."
+- "Summarize this conversation as a note in Pokit Note."
+- "In Pokit Note, create a recipe from https://www.allrecipes.com/recipe/23600/worlds-best-lasagna/ and include that URL in the recipe notes."
+- "In Pokit Note, add the ingredients from my Chicken Marsala recipe in Pokit Note to my shopping list."
 
 ## Links
 
