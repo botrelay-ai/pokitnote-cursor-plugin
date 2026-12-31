@@ -41,7 +41,13 @@ PLUGIN_KEYS = {
     "mcpServers",
 }
 MARKETPLACE_KEYS = {"name", "owner", "metadata", "plugins"}
-PLUGIN_ENTRY_KEYS = {"name", "source", "description", "minClientVersions"}
+PLUGIN_ENTRY_KEYS = {
+    "name",
+    "source",
+    "description",
+    "version",
+    "minClientVersions",
+}
 KEBAB = re.compile(r"^[a-z0-9]([a-z0-9.-]*[a-z0-9])?$")
 SKILL_NAME = re.compile(r"^[a-z0-9]+(?:-[a-z0-9]+)*$")
 SEMVER = re.compile(

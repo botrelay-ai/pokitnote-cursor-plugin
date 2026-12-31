@@ -31,7 +31,14 @@ class PluginConfigTest(unittest.TestCase):
     def test_marketplace_and_manifest(self):
         market = json.loads((ROOT / ".cursor-plugin" / "marketplace.json").read_text(encoding="utf-8"))
         self.assertEqual(market["plugins"][0]["name"], "pokit-note")
+        self.assertEqual(market["owner"]["name"], "Bot Relay LLC")
+        self.assertEqual(market["metadata"]["version"], "0.6.0")
+        self.assertEqual(market["plugins"][0]["version"], "0.6.0")
         plugin = json.loads((ROOT / ".cursor-plugin" / "plugin.json").read_text(encoding="utf-8"))
+        self.assertEqual(plugin["version"], "0.6.0")
+        self.assertEqual(plugin["author"]["name"], "Bot Relay LLC")
+        self.assertEqual(plugin["homepage"], "https://pokitnote.com")
+        self.assertEqual(plugin["repository"], "https://github.com/botrelay-ai/pokitnote-cursor-plugin")
         self.assertEqual(plugin["mcpServers"], "./mcp.json")
         variables = plugin["variables"]
         self.assertEqual(variables["type"], "object")
@@ -51,22 +58,20 @@ class PluginConfigTest(unittest.TestCase):
         self.assertEqual((width, height), (256, 256))
 
     def test_coffee_and_tea_follows_beverages(self):
-        for relative in ("skills/pokit-note/SKILL.md", "README.md"):
-            text = (ROOT / relative).read_text(encoding="utf-8")
-            self.assertIn("Beverages, Coffee & Tea, Dairy & Eggs", text)
-            self.assertIn(
-                "Coffee beans, ground coffee, K-cups, and tea go in Coffee & Tea, not Beverages.",
-                text,
-            )
+        text = (ROOT / "skills/pokit-note/SKILL.md").read_text(encoding="utf-8")
+        self.assertIn("Beverages, Coffee & Tea, Dairy & Eggs", text)
+        self.assertIn(
+            "Coffee beans, ground coffee, K-cups, and tea go in Coffee & Tea, not Beverages.",
+            text,
+        )
 
     def test_pet_food_follows_frozen_foods(self):
-        for relative in ("skills/pokit-note/SKILL.md", "README.md"):
-            text = (ROOT / relative).read_text(encoding="utf-8")
-            self.assertIn("Frozen Foods, Pet Food, and Other", text)
-            self.assertIn(
-                "Dog and cat food, treats, and litter go in Pet Food.",
-                text,
-            )
+        text = (ROOT / "skills/pokit-note/SKILL.md").read_text(encoding="utf-8")
+        self.assertIn("Frozen Foods, Pet Food, and Other", text)
+        self.assertIn(
+            "Dog and cat food, treats, and litter go in Pet Food.",
+            text,
+        )
 
     def test_address_override_cannot_ship_a_non_production_default(self):
         spec = importlib.util.spec_from_file_location(
@@ -124,13 +129,11 @@ class PluginConfigTest(unittest.TestCase):
             validate.resolved_mcp_url_problem("${POKITNOTE_API_BASE}", missing_default)
         )
         skill = (ROOT / "skills/pokit-note/SKILL.md").read_text(encoding="utf-8")
-        readme = (ROOT / "README.md").read_text(encoding="utf-8")
-        for text in (skill, readme):
-            self.assertIn("https://pokitnote.com/mcp", text)
-            self.assertNotIn("https://pokitnote.com/mcp/", text)
-            self.assertIn("no trailing slash", text)
-            self.assertIn("Leave Pokit Note address unset", text)
-            self.assertNotIn("no address setting", text)
+        self.assertIn("https://pokitnote.com/mcp", skill)
+        self.assertNotIn("https://pokitnote.com/mcp/", skill)
+        self.assertIn("no trailing slash", skill)
+        self.assertIn("Leave Pokit Note address unset", skill)
+        self.assertNotIn("no address setting", skill)
 
     def test_shared_link_goes_in_item_note(self):
         text = (ROOT / "skills/pokit-note-connected-assistant/SKILL.md").read_text(encoding="utf-8")

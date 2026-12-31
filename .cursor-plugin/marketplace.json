@@ -1,16 +1,18 @@
 {
   "name": "pokit-note",
   "owner": {
-    "name": "BotRelay LLC"
+    "name": "Bot Relay LLC"
   },
   "metadata": {
-    "description": "Collaborate with Grok Bot from your phone on to-do lists, shopping, notes, recipes and more."
+    "description": "Collaborate with Grok Bot from your phone on to-do lists, shopping, notes, recipes and more.",
+    "version": "0.6.0"
   },
   "plugins": [
     {
       "name": "pokit-note",
       "source": ".",
-      "description": "Collaborate with Grok Bot from your phone on to-do lists, shopping, notes, recipes and more"
+      "description": "Collaborate with Grok Bot from your phone on to-do lists, shopping, notes, recipes and more",
+      "version": "0.6.0"
     }
   ]
 }

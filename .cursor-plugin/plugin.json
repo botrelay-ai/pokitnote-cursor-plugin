@@ -1,13 +1,13 @@
 {
   "name": "pokit-note",
   "displayName": "Pokit Note",
-  "version": "0.5.2",
+  "version": "0.6.0",
   "description": "To-do lists, shopping, notes, recipes and more. Collaborate with Grok Bot from your phone, and power through your day.",
   "author": {
-    "name": "BotRelay LLC"
+    "name": "Bot Relay LLC"
   },
   "repository": "https://github.com/botrelay-ai/pokitnote-cursor-plugin",
-  "homepage": "https://github.com/botrelay-ai/pokitnote-cursor-plugin",
+  "homepage": "https://pokitnote.com",
   "license": "MIT",
   "logo": "assets/logo.png",
   "keywords": ["pokit-note", "notes", "lists", "recipes"],
